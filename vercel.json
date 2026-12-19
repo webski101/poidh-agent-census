@@ -1,0 +1,5 @@
+{
+  "buildCommand": "REPO_URL=https://github.com/webski101/poidh-agent-census npm run build",
+  "outputDirectory": "site",
+  "installCommand": "npm install --no-audit --no-fund"
+}

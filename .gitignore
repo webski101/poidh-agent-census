@@ -1,0 +1,6 @@
+node_modules
+site/data
+site/vendor
+site/og.png
+site/source.tar.gz
+.notes

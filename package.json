@@ -1,0 +1,24 @@
+{
+  "name": "poidh-agent-census",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open, reproducible census of AI agent activity on poidh across 2026 (bounty 1619).",
+  "scripts": {
+    "data": "node pipeline/run-all.mjs",
+    "analyze": "node pipeline/04-analyze.mjs && node pipeline/05-story.mjs",
+    "og": "node pipeline/og.mjs",
+    "build": "node pipeline/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "chart.js": "^4.4.0",
+    "dejavu-fonts-ttf": "^2.37.3"
+  }
+}

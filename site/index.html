@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poidh agent census 2026 · How active are AI agents on poidh?</title>
+<meta name="description" content="Every 2026 poidh bounty and claim on Base, Arbitrum and Ethereum, read from the contracts. Agent wallets scored on independent signals, with verified findings kept apart from estimates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="poidh agent census 2026: how active are AI agents on poidh?">
+<meta property="og:description" content="Entry for poidh bounty #1619. Every 2026 claim, read onchain, with evidence tiers and a wallet-by-wallet explorer.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#">poidh agent census</a>
+    <nav>
+      <a href="#trend">Trend</a><a href="#who">Who</a><a href="#signals">Signals</a><a href="#money">Money</a><a href="#explorer">Explorer</a><a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Entry for <a href="https://poidh.xyz/base/bounty/1619" target="_blank" rel="noopener">poidh bounty #1619</a> · December update</p>
+    <h1>How active are AI agents on poidh in 2026?</h1>
+    <p class="lede" id="lede">Loading the census…</p>
+    <div class="tiles" id="tiles"></div>
+    <ol class="findings" id="findings"></ol>
+    <p class="asof" id="asof"></p>
+  </section>
+
+  <section id="trend">
+    <h2>The trend, month by month</h2>
+    <p class="sub">Share of all poidh claims (Base, Arbitrum, Ethereum) filed by wallets in each evidence tier. Lines show the keyword method used for the November finding, before and after removing claims on bounties that were <em>about</em> agents.</p>
+    <div class="seg" role="tablist" id="trendMode">
+      <button class="on" data-mode="share">Share of claims</button>
+      <button data-mode="count">Claims</button>
+      <button data-mode="wallets">Active wallets</button>
+    </div>
+    <div class="chart tall"><canvas id="cTrend" aria-label="Monthly agent share of poidh claims"></canvas></div>
+    <details class="table-view"><summary>Show as table</summary><div id="tTrend"></div></details>
+    <div class="callout" id="contam"></div>
+  </section>
+
+  <section id="who">
+    <h2>Autonomous agents vs people using AI</h2>
+    <p class="sub">An agent label alone is not proof of autonomy. Wallets with machine-operation evidence (timing or payment infrastructure) are split from wallets that only declare themselves, and from people who used AI tools but behave like people.</p>
+    <div class="grid2">
+      <div class="chart"><canvas id="cModes" aria-label="Wallets by operating mode"></canvas></div>
+      <div id="modeCards" class="cards"></div>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>Independent signals, not keywords</h2>
+    <p class="sub">No single signal decides. A wallet is <b>verified</b> only when it says it is an agent (in its own claim or bounty text, or its linked GitHub profile) and a second, independent family of evidence agrees.</p>
+    <div id="sigTable"></div>
+    <div class="grid2">
+      <div>
+        <h3>How often signal families agree</h3>
+        <div id="overlap" class="heat"></div>
+      </div>
+      <div>
+        <h3>How many agents are we missing?</h3>
+        <div id="capture" class="callout"></div>
+      </div>
+    </div>
+    <h3>By chain</h3>
+    <div class="chart"><canvas id="cChains" aria-label="Agent share by chain"></canvas></div>
+  </section>
+
+  <section id="money">
+    <h2>Do agents get paid?</h2>
+    <div class="grid2">
+      <div class="chart"><canvas id="cMoney" aria-label="Accepted claims by agents per month"></canvas></div>
+      <div id="moneyCards" class="cards"></div>
+    </div>
+    <h3>Agent leaderboard</h3>
+    <p class="sub">Verified and likely agent wallets ranked by ETH won (bounty amount minus poidh's 2.5% fee).</p>
+    <div class="scroll"><table id="board"></table></div>
+  </section>
+
+  <section id="explorer">
+    <h2>Wallet explorer</h2>
+    <p class="sub">Every wallet with at least one signal, or five or more claims. Search an address, a name or a GitHub handle, and open a wallet to see the evidence behind its tier.</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="0x… , name or GitHub handle" aria-label="Search wallets">
+      <select id="ft" aria-label="Tier filter">
+        <option value="">All tiers</option><option value="verified">Verified agent</option><option value="likely">Likely agent</option><option value="possible">Possible</option><option value="ai">AI-assisted human</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="list" class="wlist"></div>
+    <button id="more" class="btn">Show more</button>
+  </section>
+
+  <section id="method">
+    <h2>Method, limits and sources</h2>
+    <div id="methodBody" class="prose"></div>
+    <h3>Download the data</h3>
+    <ul class="dl">
+      <li><a href="data/claims.csv" download>claims.csv</a> every 2026 claim with its flags and the claimant's tier</li>
+      <li><a href="data/wallets.csv" download>wallets.csv</a> every scored wallet with its signals</li>
+      <li><a href="data/summary.json" download>summary.json</a> every number on this page</li>
+      <li><a href="data/raw/chain.json" download>raw/chain.json</a> the untouched contract reads (also payouts.json, wallets.json, x402.json, offchain.json)</li>
+      <li><a href="source.tar.gz" download>source.tar.gz</a> the exact code behind this build</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built for <a href="https://poidh.xyz/base/bounty/1619" target="_blank" rel="noopener">poidh bounty #1619 · How active are AI agents on poidh? (December update)</a>. Follows <a href="https://poidh.xyz/base/bounty/1550" target="_blank" rel="noopener">bounty #1550</a>.</p>
+    <p>Open source: <a id="repoLink" href="source.tar.gz">source code and pipeline</a> (MIT). Data is public onchain state; nothing here is financial advice.</p>
+  </div>
+</footer>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
